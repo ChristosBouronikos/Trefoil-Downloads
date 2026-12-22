@@ -1,57 +1,29 @@
-![Trefoil, a wireframe trefoil knot in turquoise and violet](images/trefoil.png)
+![Trefoil · A TeX and LaTeX engine written in Rust, illustrated by a turquoise and violet wireframe knot.](images/trefoil.png)
 
-# Trefoil · A LaTeX engine written in Rust
+**Trefoil** is a TeX and LaTeX compiler written in Rust. Build PDFs **offline on macOS and Windows** with the fonts and packages bundled with the engine.
 
-Trefoil turns a `.tex` project into a PDF on your own computer. It reads the macros, lays out each page, shapes the text, draws the figures and writes the PDF. The compiler runs offline with a bundled collection of LaTeX packages and fonts.
-
-<p align="center">
-  <a href="#get-trefoil"><strong>Get Trefoil</strong></a> &nbsp; · &nbsp;
-  <a href="examples/knot.tex">Example source</a> &nbsp; · &nbsp;
-  <a href="examples/knot.pdf">View PDF</a> &nbsp; · &nbsp;
-  <a href="#benchmarks">Benchmarks</a> &nbsp; · &nbsp;
-  <a href="https://cbouronikos.com/posts/trefoil-engine.html">Why I built it</a>
-</p>
-
-## A knot in one page
-
-Follow the blue strand through all three crossings. The curve is a TikZ drawing, and the equations underneath describe the same knot in three dimensions. Trefoil typeset the entire page from [one LaTeX file](examples/knot.tex).
+## Download Trefoil v0.1.0
 
 <p align="center">
-  <a href="examples/knot.pdf"><img src="images/trefoil-knot.webp" width="510" alt="Trefoil knot with three crossings in navy, copper and teal, above its parametric equations for x, y and z"></a>
+  <strong><a href="https://github.com/ChristosBouronikos/Trefoil-Downloads/releases/download/v0.1.0/trefoil-0.1.0-local-macos-arm64.tar.gz">Mac (Apple silicon)</a></strong> · <strong><a href="https://github.com/ChristosBouronikos/Trefoil-Downloads/releases/download/v0.1.0/trefoil-0.1.0-windows-x64.msi">Windows MSI</a></strong> · <strong><a href="https://github.com/ChristosBouronikos/Trefoil-Downloads/releases/download/v0.1.0/trefoil-0.1.0-windows-x64.zip">Windows ZIP</a></strong>
 </p>
 
-## Get Trefoil
+<p align="center">
+  <a href="https://github.com/ChristosBouronikos/Trefoil-Downloads/releases/tag/v0.1.0">Notes &amp; checksums</a> · <a href="#compile-your-first-pdf">Try an example</a> · <a href="https://cbouronikos.com/posts/trefoil-engine.html">Why I built it</a>
+</p>
 
-**Use it today in [Torus 1.0](https://github.com/ChristosBouronikos/Torus-Downloads#download-torus-10).** The Mac editor and the iPad Simulator build include Trefoil. Open the [example source](https://raw.githubusercontent.com/ChristosBouronikos/Trefoil-Downloads/main/examples/knot.tex), save it as `knot.tex` and choose **Compile** in Torus.
-
-**Standalone command line.** The first Apple silicon Mac and Windows x64 packages are in preparation. [Follow standalone releases](https://github.com/ChristosBouronikos/Trefoil-Downloads/releases) for binaries and SHA-256 checksums.
-
-### Compile from the terminal
-
-With `trefoil` on your PATH, run this in the folder containing the example.
-
-```sh
-trefoil --synctex knot.tex
-```
-
-Trefoil runs the passes needed to settle references and writes `knot.pdf` beside the source. The accompanying `knot.synctex.gz` lets an editor trace a position on the page back to a source line.
-
-| For this project | Use |
-| :--- | :--- |
-| A paper with Unicode text and OpenType fonts | `trefoil paper.tex` uses XeLaTeX mode by default. |
-| A document written for pdfLaTeX | `trefoil --program pdflatex paper.tex` selects pdfLaTeX mode. |
-| A thesis with several chapters | `trefoil --synctex --log thesis.log thesis.tex` compiles the main file and saves diagnostics. |
+> Windows requires x64. All builds are unsigned, and the Mac build is unnotarized. Review of redistribution rights for bundled packages and fonts is pending.
 
 ## Benchmarks
 
-Trefoil compiled a **10-page article in 182.1 ms** on an Apple M2. That was the shortest median time for that article across five engines. Tectonic led on the 108-page document, and pdfLaTeX led on the image-heavy report.
+**182.1 ms for a 10-page article** on an Apple M2. Trefoil had the shortest median compile time of the five engines on this test. Tectonic led on the 108-page document and pdfLaTeX on the image-heavy report.
 
 ![Median time in milliseconds for a ten-page article. Trefoil 182.1, Tectonic 254.9, XeLaTeX 791.4, pdfLaTeX 871.3, LuaHBLaTeX 1,067.1.](images/article.png)
 
-Across five documents, **15 of 15 sampled pages** matched XeLaTeX pixel for pixel at 100 dpi. The tests measured command-line builds on 22 November 2026. Each run included startup, two passes, PDF output and SyncTeX.
-
 <details>
 <summary><strong>Compare all five documents and see how we measured them</strong></summary>
+
+Across five documents, **15 of 15 sampled pages** matched XeLaTeX pixel for pixel at 100 dpi. The tests measured command-line builds on 22 November 2026. Each run included startup, two passes, PDF output and SyncTeX.
 
 Median elapsed time in milliseconds. **Bold** marks the shortest time for each document.
 
@@ -67,18 +39,70 @@ Median elapsed time in milliseconds. **Bold** marks the shortest time for each d
 
 **What affected the results.** XeLaTeX times include PDF conversion with `xdvipdfmx`, which alone took 63.17 seconds on the image test. The font test requires `fontspec`, so we skipped pdfLaTeX. Tectonic lacked that package in its offline cache. Each engine used its own packages and compression defaults. Output varied across engines, and Trefoil produced larger PDFs than XeLaTeX on all five inputs.
 
-</details>
-
 [Explore the interactive benchmark charts](https://cbouronikos.com/trefoil/#performance)
 
-## Will my project compile?
+</details>
 
-The core collection includes packages for equations, TikZ graphics and common document classes. A project can still depend on a particular font, package or external tool. Trefoil has no Lua runtime.
+## Compile your first PDF
+
+Save [knot.tex](https://raw.githubusercontent.com/ChristosBouronikos/Trefoil-Downloads/main/examples/knot.tex) and open a terminal in its folder. After an MSI install, use a new PowerShell window. If Trefoil is on your PATH, run the following command.
+
+```sh
+trefoil --synctex knot.tex
+```
+
+<details>
+<summary><strong>Using the Mac archive or Windows portable ZIP?</strong></summary>
+
+Extract the archive and keep its contents together. Save `knot.tex` beside the `bin` folder. Open a terminal in the folder containing `knot.tex`.
+
+**Mac · Terminal**
+
+```sh
+./bin/trefoil --synctex knot.tex
+```
+
+**Windows · PowerShell**
+
+```powershell
+.\bin\trefoil.exe --synctex knot.tex
+```
+
+</details>
+
+Trefoil draws the knot with TikZ and typesets the equations below it. Open [knot.pdf](examples/knot.pdf) to see the result. SyncTeX lets your editor jump from the PDF back to the source.
+
+<p align="center">
+  <a href="examples/knot.pdf"><img src="images/trefoil-knot.webp" width="310" alt="Trefoil PDF output with a three-colour knot crossing itself three times and the parametric equations for x, y and z."></a>
+</p>
+
+Prefer an editor? [Torus for Mac](https://github.com/ChristosBouronikos/Torus-Downloads#download-torus-10) includes Trefoil and a PDF preview.
+
+<details>
+<summary><strong>Which LaTeX projects will compile?</strong></summary>
+
+Trefoil uses XeLaTeX mode by default. It bundles common document classes, math packages and TikZ. Some projects require extra fonts or packages. Trefoil has no Lua runtime.
 
 A separate compatibility run with an expanded package collection matched the reference output within the test tolerances on **64 of 64 XeLaTeX documents** and **6 of 13 pdfLaTeX documents**. The bundled core covers fewer packages. [Read about compatibility](https://cbouronikos.com/trefoil/#compatibility)
 
-## Report a compilation problem
+With `trefoil` on your PATH, use these commands.
 
-[Open an issue](https://github.com/ChristosBouronikos/Trefoil-Downloads/issues) with the version, operating system, engine mode and smallest example that shows the problem. Include the first error or point out the difference in the PDF.
+| Project | Use |
+| :--- | :--- |
+| A paper with Unicode text and OpenType fonts | `trefoil paper.tex` uses XeLaTeX mode by default. |
+| A document written for pdfLaTeX | `trefoil --program pdflatex paper.tex` selects pdfLaTeX mode. |
+| A thesis with several chapters | `trefoil --synctex --log thesis.log thesis.tex` compiles the main file and saves diagnostics. |
+
+</details>
+
+[Report a compilation problem](https://github.com/ChristosBouronikos/Trefoil-Downloads/issues) with your version, operating system, engine mode and a minimal example.
 
 Trefoil is proprietary software by [Christos Bouronikos](https://cbouronikos.com/). Third-party fonts and packages retain their respective licences.
+
+---
+
+<p align="center">
+  <a href="mailto:cbouronikos@uth.gr"><img src="assets/email.svg" width="4%" height="20" align="absmiddle" alt="">&#8239;Email</a>&nbsp;
+  <a href="https://www.linkedin.com/in/christosbouronikos"><img src="assets/linkedin.svg" width="4%" height="18" align="absmiddle" alt="">&#8239;LinkedIn</a>&nbsp;
+  <a href="https://paypal.me/christosbouronikos"><img src="assets/paypal.svg" width="4%" height="20" align="absmiddle" alt="">&#8239;Support&#8239;my&#8239;work</a>
+</p>
